@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111203-C084-Crux2623CyclicBlockRatioMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Extend the subscripts periodically by $x_{j+n}=x_j$. Define\n\n$$\nS_k=\\sum_{j=1}^{n}\n\\frac{\\displaystyle\\sum_{i=0}^{k}x_{j+i}}\n     {\\displaystyle\\sum_{i=0}^{k}x_{j+1+i}},\n\\qquad 0\\le k\\le n-1.\n$$\n\nIs $S_k\\ge S_{k+1}$ for every such list and every integer $0\\le k\\le n-2$?",
+          "title": "Crux Problem 2623 on monotonicity of cyclic block-sum ratios",
+          "value": "The question asks whether increasing the common length of two cyclic blocks with consecutive starting positions makes the sum of their ratios nonincreasing."
+        },
+        "zh": {
+          "statement": "按 $x_{j+n}=x_j$ 周期延拓下标。定义\n\n$$\nS_k=\\sum_{j=1}^{n}\n\\frac{\\displaystyle\\sum_{i=0}^{k}x_{j+i}}\n     {\\displaystyle\\sum_{i=0}^{k}x_{j+1+i}},\n\\qquad 0\\le k\\le n-1.\n$$\n\n对每组满足条件的实数和每个整数 $0\\le k\\le n-2$，是否都有 $S_k\\ge S_{k+1}$？",
+          "title": "Crux 问题 2623：循环区段和之比的单调性",
+          "value": "本题询问同时增加起点相差一位的两个循环区段的长度时，所有区段和之比的总和是否单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Faruk Zejnulahi",
+          "Šefket Arslanagić"
+        ],
+        "locator": "Problems, 2623*, printed p. 139 (PDF p. 75). The asterisk is explained on printed p. 136.",
+        "path": "README.md",
+        "prior_credit": "Faruk Zejnulahi and Šefket Arslanagić proposed the question in 2001. TrureTuring contributors formalized a counterexample in D5.S0.Certificates.CruxProblem2623Refutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "f884608fa1dd487b43e1b6e534ba8cb9aed5d223",
+        "sha256": "27a80a1be8010716b2cfd6c2478f42fcf90fc38c7782941797530021485ee570"
+      },
+      "state": "preparing",
+      "target_digest": "953145aa530e7dc70964eb4348d42a3bafc9e40ff1f1eb202e16b3a56ab48e23"
+    }
+  }
 }
