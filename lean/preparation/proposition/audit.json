@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1, the printed definition has one index and hence no adjacent comparison. For n = 2, the target still tests k = 0.",
+      "clause": "positive-real-cycle",
+      "conclusion": "These are the hypotheses of the universal comparison. Every cycle satisfying them is used in the same assertion about adjacent lengths.",
+      "definitions": "The n residue classes correspond bijectively to the printed positions 1 through n, with residue 0 corresponding to position n.",
+      "dependencies": "Natural size and its lower bound yield NeZero n in Lean. Mathlib supplies ZMod n and ℝ, and the data and positivity are explicit parameters.",
+      "hypotheses": "The printed list consists of strictly positive real entries. The pointwise predicate ∀ j, 0 < x j requires this at every residue.",
+      "nonvacuity": "For every n ≥ 2 the constant-one cycle meets pointwise positivity and k = 0 meets the bound. Positive data also make every used block denominator positive.",
+      "quantifiers": "The outer quantifier ranges over each cycle size with 2 ≤ n and then every function from ZMod n to ℝ, representing every length-n list.",
+      "scope_and_credit": "This is the hypothesis for Zejnulahi and Arslanagić’s 2001 question. The size lower bound records the scope of adjacent comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A block starting at the last printed position wraps to position 1 under the next shift, since n maps to residue zero and n + 1 to residue one.",
+      "clause": "periodic-subscripts",
+      "conclusion": "Modulo n addition gives exactly the periodic numerator and denominator entries used in each summand of the printed ratio sum.",
+      "definitions": "ZMod n addition encodes x_{j+n} = x_j. The numerator uses j + i and the denominator uses j + (i + 1) in the same cyclic domain.",
+      "dependencies": "Modulo indexing uses the ZMod n type and coercion of natural offsets. No independent periodicity hypothesis is needed once x is on residues.",
+      "hypotheses": "The hypothesis n ≥ 2 provides a nonzero modulus. The same strictly positive real-valued cycle supplies both shifted blocks.",
+      "nonvacuity": "Nonconstant positive lists are in scope and the sums use every residue. Periodic indexing imposes no equality requirement on different residues.",
+      "quantifiers": "The paper extends the cyclic entries at every needed subscript. For each residue j and each inner index i, Lean adds the corresponding residue modulo n.",
+      "scope_and_credit": "The wraparound rule comes from the proposers’ examples x_{n+1} = x_1 and x_{n+2} = x_2. Lean expresses that rule through its index type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 each block is a single entry. At k = n − 1 each block runs around the full cycle, which is the final index of S used by the proposition.",
+      "clause": "cyclic-block-ratio-sum",
+      "conclusion": "The Lean helper computes the printed S_k for all indices 0 through n − 1. The proposition calls it only at k and k + 1 within this range.",
+      "definitions": "The outer summands divide the sum of k + 1 consecutive entries starting at j by the sum of k + 1 entries starting at j + 1. Finset.range (k + 1) includes k.",
+      "dependencies": "The definition depends on Mathlib finite sums, ZMod arithmetic, and division in ℝ. The adjacent index bound is imposed by the target when using the helper.",
+      "hypotheses": "Each inner range contains 0, and strict positivity of every entry makes the denominator a positive real, so Lean division agrees with the printed fraction.",
+      "nonvacuity": "For any admissible size and positive list, both block sums are defined and strictly positive. Each ratio therefore has its ordinary real meaning.",
+      "quantifiers": "For a fixed n, x and k, the outer sum ranges over every residue exactly once and each inner sum ranges over the natural offsets 0 through k.",
+      "scope_and_credit": "The displayed block-sum ratio is the one on printed page 139. The helper is total in k for implementation, with the paper’s bounds enforced at its uses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the only such k is 0. At the upper endpoint k = n − 2 the comparison uses S_{n−1}. The index n − 1 itself would ask for an undefined S_n.",
+      "clause": "universal-adjacent-monotonicity",
+      "conclusion": "The target puts S_{k+1} on the left of ≤ and S_k on the right. This is exactly the affirmative proposition S_k ≥ S_{k+1} that the paper asks to prove or disprove.",
+      "definitions": "The two helper calls use the same cycle and consecutive parameters k + 1 and k, corresponding to the printed sums S_{k+1} and S_k.",
+      "dependencies": "The conclusion invokes the already defined cyclicRatioSum twice. The separate TrureTuring result refutes this universal proposition and is not imported by the target.",
+      "hypotheses": "The comparison uses the size and positivity hypotheses already in force. The shifted index k + 1 is at most n − 1, the last printed index.",
+      "nonvacuity": "Admissible cycles and adjacent indices exist already at n = 2. The fixed upstream certificate uses a positive n = 4 cycle and k = 1 within the same bound.",
+      "quantifiers": "For every allowed n and every strictly positive cycle, the claim compares every natural k satisfying k + 2 ≤ n, equivalently 0 ≤ k ≤ n − 2.",
+      "scope_and_credit": "The 2001 proposers posed one prove-or-disprove question. The frozen target preserves its affirmative assertion, and the separate TrureTuring declaration supplies the refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cab1eddc554ef98305a44ae91086dcc0f1a1edb0d33cb894d2be38913577d3a8",
+  "repository": "lean4human/L4H-20261210-111203-C084-Crux2623CyclicBlockRatioMonotonicity",
+  "reviewer_operation": "site-review-6XVobiBRei-gG2WjhYxZs0UgiEg7CnaKeTIe56HmiWw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire printed item occupies p. 139, PDF p. 75, page-text lines 9–29. The frozen README preserves its strictly positive real data, cyclic extension, finite sum with the one-position denominator shift, and single comparison. In the printed definition 0 ≤ k ≤ n − 1. Requiring both adjacent sums gives 0 ≤ k ≤ n − 2, exactly the Lean natural bound k + 2 ≤ n, and there is no comparison for n = 1. The four audited clauses anchor these obligations in the README and the frozen Target.lean. The original question leaves proof and refutation as alternative answers to one universal assertion, and the fixed upstream theorem refutes that assertion separately.",
+  "source_digest": "27a80a1be8010716b2cfd6c2478f42fcf90fc38c7782941797530021485ee570",
+  "target_id": "proposition"
+}

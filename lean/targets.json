@@ -24,6 +24,30 @@
           "value": "本题询问同时增加起点相差一位的两个循环区段的长度时，所有区段和之比的总和是否单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The case n = 1 supplies no adjacent pair in the printed range. For n ≥ 2, k = 0 and k = n − 2 are included. Positive, nonempty block sums ensure nonzero denominators.",
+        "correspondence": {
+          "conclusion": "The formal proposition asserts S_{k+1} ≤ S_k for every cycle and comparison index in that domain, giving the affirmative assertion to prove or refute.",
+          "correspondence": "Positions 1 through n map bijectively to ZMod n. Finset.range (k + 1) is exactly 0 through k, and k + 2 ≤ n includes all comparisons with both sums defined.",
+          "definitions": "The outer sum is over the n cyclic positions, and the numerator and denominator are sums of k + 1 entries starting one position apart.",
+          "hypotheses": "The cycle consists of strictly positive real numbers. An adjacent comparison has n ≥ 2 and an integer index with 0 ≤ k ≤ n − 2.",
+          "reviewer": "site-review-6XVobiBRei-gG2WjhYxZs0UgiEg7CnaKeTIe56HmiWw",
+          "scope": "The printed paragraph contains one question. The two proof directions are alternatives for settling the same proposition. The original citation and fixed upstream refutation carry separate credit.",
+          "source_statement": "Problems 2623* in Crux Mathematicorum 27(2), 2001, printed p. 139, asks to prove or disprove the single inequality S_k ≥ S_{k+1} for the displayed cyclic sums."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines the cyclic ratio sum locally. The fixed TrureTuring declaration is a separate solution dependency.",
+        "domains": "The list entries and ratios are real numbers, n and k are natural numbers, and each list position is represented by a residue modulo the nonzero size n.",
+        "evidence": {
+          "audit_sha256": "13ed5080b80bd04cc8607e0ed98b263c13a7706d13157d6ca59a20dd8bf5017e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cab1eddc554ef98305a44ae91086dcc0f1a1edb0d33cb894d2be38913577d3a8"
+        },
+        "nonvacuity": "At n = 2 a positive constant cycle admits k = 0. The full assertion also quantifies over nonconstant positive cycles and includes the fixed certificate’s n = 4 and k = 1.",
+        "preparer": "site-publication-f884608fa1dd487b43e1b6e534ba8cb9aed5d223",
+        "reviewer": "site-review-6XVobiBRei-gG2WjhYxZs0UgiEg7CnaKeTIe56HmiWw",
+        "source_sha256": "27a80a1be8010716b2cfd6c2478f42fcf90fc38c7782941797530021485ee570",
+        "target_digest": "953145aa530e7dc70964eb4348d42a3bafc9e40ff1f1eb202e16b3a56ab48e23"
+      },
       "source": {
         "authors": [
           "Faruk Zejnulahi",
@@ -35,7 +59,7 @@
         "revision": "f884608fa1dd487b43e1b6e534ba8cb9aed5d223",
         "sha256": "27a80a1be8010716b2cfd6c2478f42fcf90fc38c7782941797530021485ee570"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "953145aa530e7dc70964eb4348d42a3bafc9e40ff1f1eb202e16b3a56ab48e23"
     }
   }
